@@ -1,5 +1,7 @@
 # MyMine
 
+[![Угостить разработчика кофе / Buy me a coffee](https://img.shields.io/badge/Support-Buy%20me%20a%20coffee-7055a5?style=flat-square&logo=buymeacoffee&logoColor=white)](https://mirv.top/support/)
+
 MyMine — воспроизводимый Docker-стек для собственного Minecraft Java сервера: Fabric-сервер с server-side модами, self-hosted авторизация Drasl, web-регистрация, BlueMap и готовая сборка HMCL для игроков.
 
 Цель проекта — дать администратору цельный серверный комплект, который можно развернуть через Docker Compose / Portainer, а игрокам оставить обычный Minecraft-клиент без ручной установки Fabric и modpack.
@@ -363,4 +365,4 @@ The engineering world is not started or exposed automatically.
 
 Если проект оказался полезен, вы можете добровольно поддержать его развитие. / If this project is useful to you, you can voluntarily support its development.
 
-[![Угостить разработчика кофе / Buy me a coffee](https://img.shields.io/badge/Support-Buy%20me%20a%20coffee-7055a5?style=flat-square&logo=buymeacoffee&logoColor=white)](https://mirv.top/support/)
+[Страница поддержки / Support page](https://mirv.top/support/)
