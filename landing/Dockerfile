@@ -6,6 +6,7 @@ COPY minecraft-version.txt /opt/mymine/minecraft-version.txt
 COPY engineering/minecraft-version.txt /opt/mymine/engineering-version.txt
 COPY landing/templates/ /opt/mymine/templates/
 COPY landing/assets/ /usr/share/nginx/html/assets/
+COPY landing/assets/favicon.svg landing/assets/favicon.ico /usr/share/nginx/html/
 COPY landing/patch-launcher.py /opt/mymine/patch-launcher.py
 COPY landing/launcher-version.sh /opt/mymine/launcher-version.sh
 COPY landing/15-mymine-downloads.sh /docker-entrypoint.d/15-mymine-downloads.sh
