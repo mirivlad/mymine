@@ -6,8 +6,12 @@ COPY engineering/mods.lock.json /tmp/mymine/mods.lock.json
 COPY engineering/download_locked_mods.py /tmp/mymine/download_locked_mods.py
 RUN python3 /tmp/mymine/download_locked_mods.py /tmp/mymine/mods.lock.json /out/mods
 
-FROM itzg/minecraft-server:java21@sha256:ad1c2569ab3a4e6f032cb04e528455f8a2130196f82b2b37d5842abe032fda2e
+FROM itzg/minecraft-server:2026.12.2-java21@sha256:67c931d5ee771ac5f2fd62bf369948a04061d4451c4a7e682c14994b2f032f3e
 USER root
+RUN set -eux; \
+    apt-get update; \
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade -y; \
+    rm -rf /var/lib/apt/lists/*
 COPY --from=mods /out/mods/ /opt/mymine/mods/
 COPY engineering/minecraft-version.txt /opt/mymine/minecraft-version.txt
 COPY docker/server-entrypoint.sh /opt/mymine/server-entrypoint.sh

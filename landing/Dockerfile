@@ -1,6 +1,7 @@
-FROM nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+FROM nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
 
-RUN apk add --no-cache dpkg python3 zstd
+RUN apk upgrade --no-cache && \
+    apk add --no-cache dpkg python3 zstd
 
 COPY minecraft-version.txt /opt/mymine/minecraft-version.txt
 COPY engineering/minecraft-version.txt /opt/mymine/engineering-version.txt

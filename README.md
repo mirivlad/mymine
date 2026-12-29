@@ -335,10 +335,13 @@ GitHub Actions:
 
 - валидирует compose;
 - поднимает pinned Drasl отдельно с `VERIFY_MINECRAFT_OWNERSHIP=true` и `false`;
-- собирает Minecraft image и landing image;
+- собирает classic, engineering и landing images;
+- сканирует каждый итоговый image через Trivy на `CRITICAL`/`HIGH` (неисправимые и недостижимые находки документируются в `.trivyignore.yaml` с обоснованием и сроком пересмотра);
 - запускает Minecraft smoke test с публичным набором модов;
 - собирает MyMine Launcher и прогоняет тесты патча HMCL;
 - release workflow по semver tag публикует Docker images и launcher assets.
+
+Политика security-проверки образов и отчёт аудита: [`docs/image-security.md`](docs/image-security.md).
 
 ## Лицензии и сторонние компоненты
 

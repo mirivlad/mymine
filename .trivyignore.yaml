@@ -1,0 +1,215 @@
+# Trivy exceptions for final MyMine images.
+#
+# CI scans with: --ignore-unfixed --severity CRITICAL,HIGH --ignorefile .trivyignore.yaml
+# --ignore-unfixed excludes findings with no fixed version in the current advisory DB
+# (including unfixed linux-libc-dev kernel-header CVEs; container ships headers, not a kernel).
+# Entries below are marked fixable only in component versions not yet shipped by the latest
+# supported upstream base image or bundled dependency. See docs/image-security.md for the audit
+# report. expired_at forces re-review: an expired exception fails the CI scan again.
+vulnerabilities:
+  # mc-image-helper 1.84.0 bundled jars
+  - id: CVE-2022-36944
+    purls: ["pkg:maven/org.scala-lang/scala-library@2.13.1"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  - id: CVE-2026-12860
+    purls: ["pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  - id: CVE-2026-13506
+    purls: ["pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  - id: CVE-2026-40983
+    purls: ["pkg:maven/io.micrometer/micrometer-core@1.16.5"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  - id: CVE-2026-40984
+    purls: ["pkg:maven/io.micrometer/micrometer-core@1.16.5"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  - id: CVE-2026-54512
+    purls: ["pkg:maven/tools.jackson.core/jackson-databind@3.1.3"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  - id: CVE-2026-54513
+    purls: ["pkg:maven/tools.jackson.core/jackson-databind@3.1.3"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  - id: CVE-2026-68494
+    purls: ["pkg:maven/tools.jackson.core/jackson-core@3.1.3"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  - id: CVE-2026-68497
+    purls: ["pkg:maven/tools.jackson.core/jackson-databind@3.1.3"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  - id: CVE-2026-8763
+    purls: ["pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  - id: CVE-2026-89407
+    purls: ["pkg:maven/tools.jackson.core/jackson-core@3.1.3"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  - id: CVE-2026-89425
+    purls: ["pkg:maven/tools.jackson.core/jackson-core@3.1.3"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  - id: CVE-2026-91776
+    purls: ["pkg:maven/tools.jackson.core/jackson-databind@3.1.3"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  - id: CVE-2026-91777
+    purls: ["pkg:maven/tools.jackson.core/jackson-databind@3.1.3"]
+    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
+    expired_at: 2027-06-30
+  # itzg base: gosu 1.20 (Go 1.24.6)
+  - id: CVE-2025-61726
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2025-61729
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2025-68121
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-111943
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-25679
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-27145
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-32280
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-32281
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-32283
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-33811
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-33814
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-33818
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-39820
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-39821
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-39822
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-39836
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-42499
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-42504
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-56853
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-56858
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-56859
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-56860
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-56862
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-78667
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-78669
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-97031
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  # itzg base: rcon-cli/pebble (Go 1.27.3/1.27.4)
+  - id: CVE-2026-56851
+    purls: ["pkg:golang/golang.org/x/text@v0.40.1-0.20260805201538-02aa981a75cb"]
+    statement: "Latest itzg/minecraft-server:2026.12.2 ships this Go binary; rcon-cli is operator-only local RCON tool and pebble is an unused ACME test binary; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-97044
+    purls:
+      - "pkg:golang/stdlib@v1.24.6"
+      - "pkg:golang/stdlib@v1.27.3"
+      - "pkg:golang/stdlib@v1.27.4"
+    statement: "Latest itzg/minecraft-server:2026.12.2 ships this Go binary; rcon-cli is operator-only local RCON tool and pebble is an unused ACME test binary; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-97048
+    purls:
+      - "pkg:golang/stdlib@v1.24.6"
+      - "pkg:golang/stdlib@v1.27.3"
+      - "pkg:golang/stdlib@v1.27.4"
+    statement: "Latest itzg/minecraft-server:2026.12.2 ships this Go binary; rcon-cli is operator-only local RCON tool and pebble is an unused ACME test binary; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-97049
+    purls:
+      - "pkg:golang/stdlib@v1.24.6"
+      - "pkg:golang/stdlib@v1.27.3"
+      - "pkg:golang/stdlib@v1.27.4"
+    statement: "Latest itzg/minecraft-server:2026.12.2 ships this Go binary; rcon-cli is operator-only local RCON tool and pebble is an unused ACME test binary; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-97050
+    purls:
+      - "pkg:golang/stdlib@v1.27.3"
+      - "pkg:golang/stdlib@v1.27.4"
+    statement: "Latest itzg/minecraft-server:2026.12.2 ships this Go binary; rcon-cli is operator-only local RCON tool and pebble is an unused ACME test binary; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  - id: CVE-2026-97053
+    purls:
+      - "pkg:golang/stdlib@v1.24.6"
+      - "pkg:golang/stdlib@v1.27.3"
+      - "pkg:golang/stdlib@v1.27.4"
+    statement: "Latest itzg/minecraft-server:2026.12.2 ships this Go binary; rcon-cli is operator-only local RCON tool and pebble is an unused ACME test binary; review when upstream rebuilds."
+    expired_at: 2027-06-30
+  # BlueMap 5.29 bundled shaded lz4-java 1.10.1
+  - id: CVE-2026-106451
+    purls: ["pkg:maven/at.yawk.lz4/lz4-java@1.10.1"]
+    statement: "BlueMap 5.29/5.30 (latest for MC 26.3) bundle shaded lz4-java 1.10.1; requires local attacker sharing writable temp dir, not player-reachable in container; review when BlueMap updates."
+    expired_at: 2027-06-30

@@ -1,8 +1,13 @@
-ARG BASE_IMAGE=itzg/minecraft-server:java25@sha256:9d2707c109da523f5f71c2ad7e38e4fdf7e500f8301ea45bc22708036cf593bb
+ARG BASE_IMAGE=itzg/minecraft-server:2026.12.2-java25@sha256:1c0beee366897125d47c1de222c2da5f108eaadd371a29a6a6da3fab5718d956
 FROM ${BASE_IMAGE}
 
 USER root
 ARG MOD_LOADER=fabric
+
+RUN set -eux; \
+    apt-get update; \
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade -y; \
+    rm -rf /var/lib/apt/lists/*
 
 COPY minecraft-version.txt /opt/mymine/minecraft-version.txt
 COPY modrinth-mods.txt /tmp/mymine-modrinth-mods.txt

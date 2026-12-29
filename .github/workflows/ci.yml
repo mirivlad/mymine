@@ -375,5 +375,24 @@ jobs:
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.dockerfile }}
+          load: true
           push: false
           tags: ${{ matrix.tag }}
+      - name: Scan ${{ matrix.name }} image with Trivy
+        run: |
+          set -euo pipefail
+          cache="$RUNNER_TEMP/trivy-cache"
+          mkdir -p "$cache"
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "$cache:/root/.cache/trivy" \
+            -v "$GITHUB_WORKSPACE/.trivyignore.yaml:/root/.trivyignore.yaml:ro" \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image \
+              --ignorefile /root/.trivyignore.yaml \
+              --ignore-unfixed \
+              --severity CRITICAL,HIGH \
+              --exit-code 1 \
+              --timeout 20m \
+              --no-progress \
+              --scanners vuln \
+              "${{ matrix.tag }}"
