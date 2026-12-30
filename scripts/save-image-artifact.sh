@@ -14,7 +14,7 @@ TAGS=$2
 OUT_DIR=$3
 
 mkdir -p "$OUT_DIR"
-mapfile -t tags < <(printf '%s\n' "$TAGS" | sed '/^[[:space:]]*$/d')
+mapfile -t tags < <(printf '%s\n' "$TAGS" | sed '/^[[:space:]]*$/d' | awk '!seen[$0]++')
 if [ "${#tags[@]}" -eq 0 ]; then
   echo "No tags provided for $IMAGE" >&2
   exit 1
