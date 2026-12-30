@@ -89,7 +89,7 @@ jobs:
           push: false
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-      - name: Scan server image before publishing
+      - name: Scan server image
         env:
           IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
         run: |
@@ -104,20 +104,22 @@ jobs:
           name: trivy-release-server
           path: ${{ runner.temp }}/trivy-reports/
           if-no-files-found: warn
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Push scanned server image tags
+          retention-days: 7
+      - name: Export verified server image artifact
         env:
           IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
         run: |
           set -euo pipefail
-          while IFS= read -r tag; do
-            [ -n "$tag" ] || continue
-            docker push "$tag"
-          done <<< "$IMAGE_TAGS"
+          image=$(printf '%s\n' "$IMAGE_TAGS" | sed -n '1p')
+          test -n "$image"
+          ./scripts/save-image-artifact.sh "$image" "$IMAGE_TAGS" "$RUNNER_TEMP/image-artifact"
+      - name: Upload verified server image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-release-server
+          path: ${{ runner.temp }}/image-artifact/
+          if-no-files-found: error
+          retention-days: 7
 
   engineering-server:
     if: startsWith(github.ref, 'refs/tags/')
@@ -143,7 +145,7 @@ jobs:
           push: false
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-      - name: Scan engineering server image before publishing
+      - name: Scan engineering server image
         env:
           IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
         run: |
@@ -158,20 +160,22 @@ jobs:
           name: trivy-release-engineering-server
           path: ${{ runner.temp }}/trivy-reports/
           if-no-files-found: warn
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Push scanned engineering server image tags
+          retention-days: 7
+      - name: Export verified engineering server image artifact
         env:
           IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
         run: |
           set -euo pipefail
-          while IFS= read -r tag; do
-            [ -n "$tag" ] || continue
-            docker push "$tag"
-          done <<< "$IMAGE_TAGS"
+          image=$(printf '%s\n' "$IMAGE_TAGS" | sed -n '1p')
+          test -n "$image"
+          ./scripts/save-image-artifact.sh "$image" "$IMAGE_TAGS" "$RUNNER_TEMP/image-artifact"
+      - name: Upload verified engineering server image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-release-engineering-server
+          path: ${{ runner.temp }}/image-artifact/
+          if-no-files-found: error
+          retention-days: 7
 
   landing:
     if: startsWith(github.ref, 'refs/tags/')
@@ -201,7 +205,7 @@ jobs:
           push: false
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-      - name: Scan landing image before publishing
+      - name: Scan landing image
         env:
           IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
         run: |
@@ -216,24 +220,71 @@ jobs:
           name: trivy-release-landing
           path: ${{ runner.temp }}/trivy-reports/
           if-no-files-found: warn
+          retention-days: 7
+      - name: Export verified landing image artifact
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          set -euo pipefail
+          image=$(printf '%s\n' "$IMAGE_TAGS" | sed -n '1p')
+          test -n "$image"
+          ./scripts/save-image-artifact.sh "$image" "$IMAGE_TAGS" "$RUNNER_TEMP/image-artifact"
+      - name: Upload verified landing image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-release-landing
+          path: ${{ runner.temp }}/image-artifact/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-images:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [server, engineering-server, landing]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: image-release-server
+          path: ${{ runner.temp }}/images/server
+      - uses: actions/download-artifact@v4
+        with:
+          name: image-release-engineering-server
+          path: ${{ runner.temp }}/images/engineering-server
+      - uses: actions/download-artifact@v4
+        with:
+          name: image-release-landing
+          path: ${{ runner.temp }}/images/landing
+      - name: Load and verify all image artifacts
+        run: |
+          set -euo pipefail
+          for name in server engineering-server landing; do
+            ./scripts/verify-image-artifact.sh "$RUNNER_TEMP/images/$name"
+          done
+          : > "$RUNNER_TEMP/all-tags.txt"
+          for name in server engineering-server landing; do
+            cat "$RUNNER_TEMP/images/$name/tags.txt" >> "$RUNNER_TEMP/all-tags.txt"
+          done
+          if sort "$RUNNER_TEMP/all-tags.txt" | uniq -d | grep -q .; then
+            echo "Duplicate image tags across release artifacts:" >&2
+            sort "$RUNNER_TEMP/all-tags.txt" | uniq -d >&2
+            exit 1
+          fi
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Push scanned landing image tags
-        env:
-          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+      - name: Push all verified image tags
         run: |
           set -euo pipefail
-          while IFS= read -r tag; do
-            [ -n "$tag" ] || continue
-            docker push "$tag"
-          done <<< "$IMAGE_TAGS"
+          for name in server engineering-server landing; do
+            ./scripts/push-image-artifact.sh "$RUNNER_TEMP/images/$name"
+          done
 
   release-assets:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [launcher, server, engineering-server, landing]
+    needs: [launcher, publish-images]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
