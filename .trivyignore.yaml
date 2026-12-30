@@ -1,215 +1,311 @@
-# Trivy exceptions for final MyMine images.
+# Explicit Trivy exceptions for the final MyMine images.
 #
-# CI scans with: --ignore-unfixed --severity CRITICAL,HIGH --ignorefile .trivyignore.yaml
-# --ignore-unfixed excludes findings with no fixed version in the current advisory DB
-# (including unfixed linux-libc-dev kernel-header CVEs; container ships headers, not a kernel).
-# Entries below are marked fixable only in component versions not yet shipped by the latest
-# supported upstream base image or bundled dependency. See docs/image-security.md for the audit
-# report. expired_at forces re-review: an expired exception fails the CI scan again.
+# Policy: every image is scanned completely (all severities, no --ignore-unfixed); the full JSON
+# report is stored as a CI/release artifact. The blocking gate fails on any CRITICAL/HIGH finding
+# not listed here, including new unfixed CVEs. Exceptions below are reviewed every 30 days
+# (expired_at 2027-01-29): an expired entry makes the gate fail again. Each exception names the
+# CVE, component, package/file path, reachability rationale and upstream status. See
+# docs/image-security.md for the audit report and exception table.
 vulnerabilities:
-  # mc-image-helper 1.84.0 bundled jars
+  # mc-image-helper 1.84.0 bundled jars (latest upstream) (14 entries)
   - id: CVE-2022-36944
     purls: ["pkg:maven/org.scala-lang/scala-library@2.13.1"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/scala-library-2.13.1.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/scala-library-2.13.1.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 2.13.9 but the latest mc-image-helper release still bundles 2.13.1; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-12860
     purls: ["pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/bcprov-jdk18on-1.84.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/bcprov-jdk18on-1.84.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 1.85 but the latest mc-image-helper release still bundles 1.84; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-13506
     purls: ["pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/bcprov-jdk18on-1.84.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/bcprov-jdk18on-1.84.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 1.85 but the latest mc-image-helper release still bundles 1.84; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-40983
     purls: ["pkg:maven/io.micrometer/micrometer-core@1.16.5"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/micrometer-core-1.16.5.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/micrometer-core-1.16.5.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 1.16.6, 1.15.12 but the latest mc-image-helper release still bundles 1.16.5; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-40984
     purls: ["pkg:maven/io.micrometer/micrometer-core@1.16.5"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/micrometer-core-1.16.5.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/micrometer-core-1.16.5.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 1.16.6, 1.15.12 but the latest mc-image-helper release still bundles 1.16.5; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-54512
     purls: ["pkg:maven/tools.jackson.core/jackson-databind@3.1.3"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/jackson-databind-3.1.3.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/jackson-databind-3.1.3.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 3.1.4 but the latest mc-image-helper release still bundles 3.1.3; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-54513
     purls: ["pkg:maven/tools.jackson.core/jackson-databind@3.1.3"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/jackson-databind-3.1.3.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/jackson-databind-3.1.3.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 3.1.4 but the latest mc-image-helper release still bundles 3.1.3; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-68494
     purls: ["pkg:maven/tools.jackson.core/jackson-core@3.1.3"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/jackson-core-3.1.3.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/jackson-core-3.1.3.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 3.1.4 but the latest mc-image-helper release still bundles 3.1.3; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-68497
     purls: ["pkg:maven/tools.jackson.core/jackson-databind@3.1.3"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/jackson-databind-3.1.3.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/jackson-databind-3.1.3.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 3.2.2, 3.1.6 but the latest mc-image-helper release still bundles 3.1.3; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-8763
     purls: ["pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/bcprov-jdk18on-1.84.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/bcprov-jdk18on-1.84.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 1.85 but the latest mc-image-helper release still bundles 1.84; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-89407
     purls: ["pkg:maven/tools.jackson.core/jackson-core@3.1.3"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/jackson-core-3.1.3.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/jackson-core-3.1.3.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 3.1.7, 3.2.2 but the latest mc-image-helper release still bundles 3.1.3; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-89425
     purls: ["pkg:maven/tools.jackson.core/jackson-core@3.1.3"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/jackson-core-3.1.3.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/jackson-core-3.1.3.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 3.1.7, 3.2.3 but the latest mc-image-helper release still bundles 3.1.3; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-91776
     purls: ["pkg:maven/tools.jackson.core/jackson-databind@3.1.3"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/jackson-databind-3.1.3.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/jackson-databind-3.1.3.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 3.1.7, 3.2.3 but the latest mc-image-helper release still bundles 3.1.3; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-91777
     purls: ["pkg:maven/tools.jackson.core/jackson-databind@3.1.3"]
-    statement: "Latest mc-image-helper 1.84.0 bundles this jar; build/startup-only tooling driven by pinned inputs, not player-facing; review when upstream updates."
-    expired_at: 2027-06-30
-  # itzg base: gosu 1.20 (Go 1.24.6)
+    paths: ["usr/share/mc-image-helper-1.84.0/lib/jackson-databind-3.1.3.jar"]
+    statement: "usr/share/mc-image-helper-1.84.0/lib/jackson-databind-3.1.3.jar belongs to latest upstream mc-image-helper 1.84.0 (release 2026-12-23), shipped by itzg/minecraft-server:2026.12.2. mc-image-helper runs only during image build/startup with pinned inputs and is not reachable from Minecraft player traffic. Upstream declares fixed version 3.1.7, 3.2.3 but the latest mc-image-helper release still bundles 3.1.3; review by 2027-01-29."
+    expired_at: 2027-01-29
+  # gosu 1.20 / Go 1.24.6 (latest upstream) (30 entries)
   - id: CVE-2025-61726
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.24.12, 1.25.6 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2025-61729
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.24.11, 1.25.5 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2025-68121
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.24.13, 1.25.7, 1.26.0-rc.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-111943
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.26.10, 1.27.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-25679
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.8, 1.26.1 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-27145
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.11, 1.26.4 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-32280
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.9, 1.26.2 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-32281
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.9, 1.26.2 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-32283
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.9, 1.26.2 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-33811
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.10, 1.26.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-33814
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.10, 1.26.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-33818
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.13, 1.26.6, 1.27.0-rc.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-39820
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.10, 1.26.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-39821
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.13, 1.26.6, 1.27.0-rc.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-39822
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.12, 1.26.5, 1.27.0-rc.2 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-39836
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.10, 1.26.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-42499
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.10, 1.26.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-42504
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.11, 1.26.4 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-56853
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.13, 1.26.6, 1.27.0-rc.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-56858
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.13, 1.26.6, 1.27.0-rc.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-56859
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.13, 1.26.6, 1.27.0-rc.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-56860
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.13, 1.26.6, 1.27.0-rc.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-56862
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.25.13, 1.26.6, 1.27.0-rc.3 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-78667
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.26.9, 1.27.2 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-78669
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.26.9, 1.27.2 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-97031
     purls: ["pkg:golang/stdlib@v1.24.6"]
-    statement: "Latest gosu 1.20 is built with Go 1.24.6 and only drops privileges/execs; no TLS/network or untrusted input; review when upstream rebuilds."
-    expired_at: 2027-06-30
-  # itzg base: rcon-cli/pebble (Go 1.27.3/1.27.4)
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.26.9, 1.27.2 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
+  - id: CVE-2026-97044
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.26.12, 1.27.5 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
+  - id: CVE-2026-97048
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.26.12, 1.27.5 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
+  - id: CVE-2026-97049
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.26.12, 1.27.5 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
+  - id: CVE-2026-97053
+    purls: ["pkg:golang/stdlib@v1.24.6"]
+    paths: ["usr/local/bin/gosu"]
+    statement: "Go stdlib v1.24.6 in /usr/local/bin/gosu from gosu 1.20 (latest upstream release 2026-10-25), shipped by itzg/minecraft-server:2026.12.2. gosu only switches UID/GID and execs the server; it does not use TLS, network or untrusted input. Upstream Go fixed in 1.26.12, 1.27.5 but gosu 1.20 is not rebuilt yet; review by 2027-01-29."
+    expired_at: 2027-01-29
+  # rcon-cli / Go 1.27.4 and x/text (6 entries)
   - id: CVE-2026-56851
     purls: ["pkg:golang/golang.org/x/text@v0.40.1-0.20260805201538-02aa981a75cb"]
-    statement: "Latest itzg/minecraft-server:2026.12.2 ships this Go binary; rcon-cli is operator-only local RCON tool and pebble is an unused ACME test binary; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    paths: ["usr/local/bin/rcon-cli"]
+    statement: "Go component golang.org/x/text v0.40.1-0.20260805201538-02aa981a75cb in /usr/local/bin/rcon-cli shipped by itzg/minecraft-server:2026.12.2. rcon-cli is an operator-only local RCON client (stdin/localhost), not exposed to player traffic. Upstream fixed in 0.41.0 but the base image binary is not rebuilt; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-97044
-    purls:
-      - "pkg:golang/stdlib@v1.24.6"
-      - "pkg:golang/stdlib@v1.27.3"
-      - "pkg:golang/stdlib@v1.27.4"
-    statement: "Latest itzg/minecraft-server:2026.12.2 ships this Go binary; rcon-cli is operator-only local RCON tool and pebble is an unused ACME test binary; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    purls: ["pkg:golang/stdlib@v1.27.4"]
+    paths: ["usr/local/bin/rcon-cli"]
+    statement: "Go component stdlib v1.27.4 in /usr/local/bin/rcon-cli shipped by itzg/minecraft-server:2026.12.2. rcon-cli is an operator-only local RCON client (stdin/localhost), not exposed to player traffic. Upstream fixed in 1.26.12, 1.27.5 but the base image binary is not rebuilt; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-97048
-    purls:
-      - "pkg:golang/stdlib@v1.24.6"
-      - "pkg:golang/stdlib@v1.27.3"
-      - "pkg:golang/stdlib@v1.27.4"
-    statement: "Latest itzg/minecraft-server:2026.12.2 ships this Go binary; rcon-cli is operator-only local RCON tool and pebble is an unused ACME test binary; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    purls: ["pkg:golang/stdlib@v1.27.4"]
+    paths: ["usr/local/bin/rcon-cli"]
+    statement: "Go component stdlib v1.27.4 in /usr/local/bin/rcon-cli shipped by itzg/minecraft-server:2026.12.2. rcon-cli is an operator-only local RCON client (stdin/localhost), not exposed to player traffic. Upstream fixed in 1.26.12, 1.27.5 but the base image binary is not rebuilt; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-97049
-    purls:
-      - "pkg:golang/stdlib@v1.24.6"
-      - "pkg:golang/stdlib@v1.27.3"
-      - "pkg:golang/stdlib@v1.27.4"
-    statement: "Latest itzg/minecraft-server:2026.12.2 ships this Go binary; rcon-cli is operator-only local RCON tool and pebble is an unused ACME test binary; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    purls: ["pkg:golang/stdlib@v1.27.4"]
+    paths: ["usr/local/bin/rcon-cli"]
+    statement: "Go component stdlib v1.27.4 in /usr/local/bin/rcon-cli shipped by itzg/minecraft-server:2026.12.2. rcon-cli is an operator-only local RCON client (stdin/localhost), not exposed to player traffic. Upstream fixed in 1.26.12, 1.27.5 but the base image binary is not rebuilt; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-97050
-    purls:
-      - "pkg:golang/stdlib@v1.27.3"
-      - "pkg:golang/stdlib@v1.27.4"
-    statement: "Latest itzg/minecraft-server:2026.12.2 ships this Go binary; rcon-cli is operator-only local RCON tool and pebble is an unused ACME test binary; review when upstream rebuilds."
-    expired_at: 2027-06-30
+    purls: ["pkg:golang/stdlib@v1.27.4"]
+    paths: ["usr/local/bin/rcon-cli"]
+    statement: "Go component stdlib v1.27.4 in /usr/local/bin/rcon-cli shipped by itzg/minecraft-server:2026.12.2. rcon-cli is an operator-only local RCON client (stdin/localhost), not exposed to player traffic. Upstream fixed in 1.27.5 but the base image binary is not rebuilt; review by 2027-01-29."
+    expired_at: 2027-01-29
   - id: CVE-2026-97053
-    purls:
-      - "pkg:golang/stdlib@v1.24.6"
-      - "pkg:golang/stdlib@v1.27.3"
-      - "pkg:golang/stdlib@v1.27.4"
-    statement: "Latest itzg/minecraft-server:2026.12.2 ships this Go binary; rcon-cli is operator-only local RCON tool and pebble is an unused ACME test binary; review when upstream rebuilds."
-    expired_at: 2027-06-30
-  # BlueMap 5.29 bundled shaded lz4-java 1.10.1
+    purls: ["pkg:golang/stdlib@v1.27.4"]
+    paths: ["usr/local/bin/rcon-cli"]
+    statement: "Go component stdlib v1.27.4 in /usr/local/bin/rcon-cli shipped by itzg/minecraft-server:2026.12.2. rcon-cli is an operator-only local RCON client (stdin/localhost), not exposed to player traffic. Upstream fixed in 1.26.12, 1.27.5 but the base image binary is not rebuilt; review by 2027-01-29."
+    expired_at: 2027-01-29
+  # pebble / Go 1.27.3 (5 entries)
+  - id: CVE-2026-97044
+    purls: ["pkg:golang/stdlib@v1.27.3"]
+    paths: ["usr/bin/pebble"]
+    statement: "Go stdlib v1.27.3 in /usr/bin/pebble shipped by itzg/minecraft-server:2026.12.2. pebble is an unused ACME test server binary: MyMine entrypoint never starts it and it is not exposed. Upstream Go fixed in 1.26.12, 1.27.5 but the base image ships the older build; review by 2027-01-29."
+    expired_at: 2027-01-29
+  - id: CVE-2026-97048
+    purls: ["pkg:golang/stdlib@v1.27.3"]
+    paths: ["usr/bin/pebble"]
+    statement: "Go stdlib v1.27.3 in /usr/bin/pebble shipped by itzg/minecraft-server:2026.12.2. pebble is an unused ACME test server binary: MyMine entrypoint never starts it and it is not exposed. Upstream Go fixed in 1.26.12, 1.27.5 but the base image ships the older build; review by 2027-01-29."
+    expired_at: 2027-01-29
+  - id: CVE-2026-97049
+    purls: ["pkg:golang/stdlib@v1.27.3"]
+    paths: ["usr/bin/pebble"]
+    statement: "Go stdlib v1.27.3 in /usr/bin/pebble shipped by itzg/minecraft-server:2026.12.2. pebble is an unused ACME test server binary: MyMine entrypoint never starts it and it is not exposed. Upstream Go fixed in 1.26.12, 1.27.5 but the base image ships the older build; review by 2027-01-29."
+    expired_at: 2027-01-29
+  - id: CVE-2026-97050
+    purls: ["pkg:golang/stdlib@v1.27.3"]
+    paths: ["usr/bin/pebble"]
+    statement: "Go stdlib v1.27.3 in /usr/bin/pebble shipped by itzg/minecraft-server:2026.12.2. pebble is an unused ACME test server binary: MyMine entrypoint never starts it and it is not exposed. Upstream Go fixed in 1.27.5 but the base image ships the older build; review by 2027-01-29."
+    expired_at: 2027-01-29
+  - id: CVE-2026-97053
+    purls: ["pkg:golang/stdlib@v1.27.3"]
+    paths: ["usr/bin/pebble"]
+    statement: "Go stdlib v1.27.3 in /usr/bin/pebble shipped by itzg/minecraft-server:2026.12.2. pebble is an unused ACME test server binary: MyMine entrypoint never starts it and it is not exposed. Upstream Go fixed in 1.26.12, 1.27.5 but the base image ships the older build; review by 2027-01-29."
+    expired_at: 2027-01-29
+  # BlueMap 5.29 shaded lz4-java 1.10.1 (1 entries)
   - id: CVE-2026-106451
     purls: ["pkg:maven/at.yawk.lz4/lz4-java@1.10.1"]
-    statement: "BlueMap 5.29/5.30 (latest for MC 26.3) bundle shaded lz4-java 1.10.1; requires local attacker sharing writable temp dir, not player-reachable in container; review when BlueMap updates."
-    expired_at: 2027-06-30
+    paths: ["opt/mymine/mods/bluemap-5.29-fabric.jar"]
+    statement: "Shaded lz4-java 1.10.1 in /opt/mymine/mods/bluemap-5.29-fabric.jar. BlueMap 5.29 is pinned for Minecraft 26.3; BlueMap 5.30 also bundles lz4-java 1.10.1. The issue requires a local attacker sharing a writable temp directory; container /tmp is isolated and player traffic is not affected. Upstream lz4-java fixed in 1.11.4 but BlueMap has not updated; review by 2027-01-29."
+    expired_at: 2027-01-29
+  # Ubuntu 26.04 ghostscript 10.06.0 (no fixed package yet) (4 entries)
+  - id: CVE-2026-111497
+    purls: ["pkg:deb/ubuntu/ghostscript@10.06.0~dfsg-3ubuntu1.2?arch=amd64&distro=ubuntu-26.04"]
+    statement: "Ubuntu 26.04 ghostscript/libgs10/libgs-common/libgs10-common 10.06.0~dfsg-3ubuntu1.2 (/usr/bin/gs and /usr/lib/x86_64-linux-gnu/libgs.so.10.06) bundle the vulnerable Brotli decoder. MyMine entrypoint runs only Java Minecraft/NeoForge and never invokes Ghostscript, ImageMagick or Netpbm; no untrusted PostScript/PDF input is accepted. Ubuntu CVE tracker marks resolute_ghostscript as needed and upstream Ghostscript 10.07.1 contains the fix, but Ubuntu 26.04 has no fixed package yet; review by 2027-01-29."
+    expired_at: 2027-01-29
+  - id: CVE-2026-111497
+    purls: ["pkg:deb/ubuntu/libgs-common@10.06.0~dfsg-3ubuntu1.2?arch=all&distro=ubuntu-26.04"]
+    statement: "Ubuntu 26.04 ghostscript/libgs10/libgs-common/libgs10-common 10.06.0~dfsg-3ubuntu1.2 (/usr/bin/gs and /usr/lib/x86_64-linux-gnu/libgs.so.10.06) bundle the vulnerable Brotli decoder. MyMine entrypoint runs only Java Minecraft/NeoForge and never invokes Ghostscript, ImageMagick or Netpbm; no untrusted PostScript/PDF input is accepted. Ubuntu CVE tracker marks resolute_ghostscript as needed and upstream Ghostscript 10.07.1 contains the fix, but Ubuntu 26.04 has no fixed package yet; review by 2027-01-29."
+    expired_at: 2027-01-29
+  - id: CVE-2026-111497
+    purls: ["pkg:deb/ubuntu/libgs10-common@10.06.0~dfsg-3ubuntu1.2?arch=all&distro=ubuntu-26.04"]
+    statement: "Ubuntu 26.04 ghostscript/libgs10/libgs-common/libgs10-common 10.06.0~dfsg-3ubuntu1.2 (/usr/bin/gs and /usr/lib/x86_64-linux-gnu/libgs.so.10.06) bundle the vulnerable Brotli decoder. MyMine entrypoint runs only Java Minecraft/NeoForge and never invokes Ghostscript, ImageMagick or Netpbm; no untrusted PostScript/PDF input is accepted. Ubuntu CVE tracker marks resolute_ghostscript as needed and upstream Ghostscript 10.07.1 contains the fix, but Ubuntu 26.04 has no fixed package yet; review by 2027-01-29."
+    expired_at: 2027-01-29
+  - id: CVE-2026-111497
+    purls: ["pkg:deb/ubuntu/libgs10@10.06.0~dfsg-3ubuntu1.2?arch=amd64&distro=ubuntu-26.04"]
+    statement: "Ubuntu 26.04 ghostscript/libgs10/libgs-common/libgs10-common 10.06.0~dfsg-3ubuntu1.2 (/usr/bin/gs and /usr/lib/x86_64-linux-gnu/libgs.so.10.06) bundle the vulnerable Brotli decoder. MyMine entrypoint runs only Java Minecraft/NeoForge and never invokes Ghostscript, ImageMagick or Netpbm; no untrusted PostScript/PDF input is accepted. Ubuntu CVE tracker marks resolute_ghostscript as needed and upstream Ghostscript 10.07.1 contains the fix, but Ubuntu 26.04 has no fixed package yet; review by 2027-01-29."
+    expired_at: 2027-01-29

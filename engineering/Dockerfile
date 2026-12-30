@@ -11,6 +11,7 @@ USER root
 RUN set -eux; \
     apt-get update; \
     DEBIAN_FRONTEND=noninteractive apt-get upgrade -y; \
+    DEBIAN_FRONTEND=noninteractive apt-get purge -y linux-libc-dev; \
     rm -rf /var/lib/apt/lists/*
 COPY --from=mods /out/mods/ /opt/mymine/mods/
 COPY engineering/minecraft-version.txt /opt/mymine/minecraft-version.txt

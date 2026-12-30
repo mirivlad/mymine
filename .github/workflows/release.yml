@@ -71,11 +71,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
       - id: meta
         uses: docker/metadata-action@v5
         with:
@@ -86,12 +81,43 @@ jobs:
             type=semver,pattern={{major}}.{{minor}}
             type=raw,value=latest
             type=raw,value=classic-latest
-      - uses: docker/build-push-action@v6
+      - name: Build server image locally
+        uses: docker/build-push-action@v6
         with:
           context: .
-          push: true
+          load: true
+          push: false
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+      - name: Scan server image before publishing
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          set -euo pipefail
+          image=$(printf '%s\n' "$IMAGE_TAGS" | sed -n '1p')
+          test -n "$image"
+          ./scripts/trivy-scan.sh "$image" "release-server" "$RUNNER_TEMP/trivy-reports"
+      - name: Upload full Trivy scan artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-release-server
+          path: ${{ runner.temp }}/trivy-reports/
+          if-no-files-found: warn
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push scanned server image tags
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          set -euo pipefail
+          while IFS= read -r tag; do
+            [ -n "$tag" ] || continue
+            docker push "$tag"
+          done <<< "$IMAGE_TAGS"
 
   engineering-server:
     if: startsWith(github.ref, 'refs/tags/')
@@ -99,11 +125,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
       - id: meta
         uses: docker/metadata-action@v5
         with:
@@ -113,13 +134,44 @@ jobs:
           tags: |
             type=semver,pattern=engineering-{{version}}
             type=raw,value=engineering-latest
-      - uses: docker/build-push-action@v6
+      - name: Build engineering server image locally
+        uses: docker/build-push-action@v6
         with:
           context: .
           file: ./engineering/Dockerfile
-          push: true
+          load: true
+          push: false
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+      - name: Scan engineering server image before publishing
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          set -euo pipefail
+          image=$(printf '%s\n' "$IMAGE_TAGS" | sed -n '1p')
+          test -n "$image"
+          ./scripts/trivy-scan.sh "$image" "release-engineering-server" "$RUNNER_TEMP/trivy-reports"
+      - name: Upload full Trivy scan artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-release-engineering-server
+          path: ${{ runner.temp }}/trivy-reports/
+          if-no-files-found: warn
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push scanned engineering server image tags
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          set -euo pipefail
+          while IFS= read -r tag; do
+            [ -n "$tag" ] || continue
+            docker push "$tag"
+          done <<< "$IMAGE_TAGS"
 
   landing:
     if: startsWith(github.ref, 'refs/tags/')
@@ -132,11 +184,6 @@ jobs:
           name: mymine-launcher
           path: landing/downloads
       - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
       - id: meta
         uses: docker/metadata-action@v5
         with:
@@ -145,13 +192,44 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=raw,value=latest
-      - uses: docker/build-push-action@v6
+      - name: Build landing image locally
+        uses: docker/build-push-action@v6
         with:
           context: .
           file: ./landing/Dockerfile
-          push: true
+          load: true
+          push: false
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+      - name: Scan landing image before publishing
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          set -euo pipefail
+          image=$(printf '%s\n' "$IMAGE_TAGS" | sed -n '1p')
+          test -n "$image"
+          ./scripts/trivy-scan.sh "$image" "release-landing" "$RUNNER_TEMP/trivy-reports"
+      - name: Upload full Trivy scan artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-release-landing
+          path: ${{ runner.temp }}/trivy-reports/
+          if-no-files-found: warn
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push scanned landing image tags
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          set -euo pipefail
+          while IFS= read -r tag; do
+            [ -n "$tag" ] || continue
+            docker push "$tag"
+          done <<< "$IMAGE_TAGS"
 
   release-assets:
     if: startsWith(github.ref, 'refs/tags/')
