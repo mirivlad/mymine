@@ -375,5 +375,16 @@ jobs:
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.dockerfile }}
+          load: true
           push: false
           tags: ${{ matrix.tag }}
+      - name: Scan ${{ matrix.name }} image with Trivy
+        run: |
+          ./scripts/trivy-scan.sh "${{ matrix.tag }}" "${{ matrix.name }}" "$RUNNER_TEMP/trivy-reports"
+      - name: Upload full Trivy scan artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-${{ matrix.name }}
+          path: ${{ runner.temp }}/trivy-reports/
+          if-no-files-found: warn
